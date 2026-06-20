@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CausalFunnel Analytics - Premium Demo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --primary-hover: #4f46e5;
+        --secondary: #ec4899;
+        --bg-gradient: radial-gradient(circle at 10% 20%, rgb(0, 0, 0) 0%, rgb(8, 7, 24) 90%);
+        --card-bg: rgba(30, 41, 59, 0.7);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Outfit', sans-serif;
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+        position: relative;
+        padding: 24px;
+      }
+
+      /* Glow Effects */
+      .glow-1 {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--primary);
+        filter: blur(120px);
+        border-radius: 50%;
+        opacity: 0.15;
+        top: 15%;
+        left: 20%;
+        pointer-events: none;
+      }
+
+      .glow-2 {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: var(--secondary);
+        filter: blur(150px);
+        border-radius: 50%;
+        opacity: 0.15;
+        bottom: 10%;
+        right: 15%;
+        pointer-events: none;
+      }
+
+      .container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 680px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        background: linear-gradient(to right, #a5b4fc, #fbcfe8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        background: rgba(99, 102, 241, 0.15);
+        color: #a5b4fc;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        margin-bottom: 24px;
+        border: 1px solid rgba(99, 102, 241, 0.3);
+      }
+
+      .desc {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 32px;
+      }
+
+      .product-preview {
+        background: rgba(15, 23, 42, 0.4);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .product-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+
+      .product-price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #fbcfe8;
+      }
+
+      .button-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 480px) {
+        .button-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      button {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+        color: white;
+        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        color: white;
+        box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .btn-accent {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      }
+
+      .btn-accent:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+      }
+
+      /* Live Debug Console Panel */
+      #cf-analytics-logger {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 340px;
+        height: 260px;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+      }
+
+      .logger-header {
+        background: rgba(30, 41, 59, 0.8);
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logger-title {
+        color: #a5b4fc;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .logger-dot {
+        width: 8px;
+        height: 8px;
+        background: #10b981;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% { opacity: 0.4; }
+        50% { opacity: 1; }
+        100% { opacity: 0.4; }
+      }
+
+      .logger-clear {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+
+      .logger-clear:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-main);
+      }
+
+      .logger-meta {
+        padding: 8px 14px;
+        background: rgba(30, 41, 59, 0.3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        color: #818cf8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .logger-body {
+        flex: 1;
+        padding: 12px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: #e2e8f0;
+      }
+
+      .log-entry {
+        line-height: 1.4;
+        border-left: 2px solid #6366f1;
+        padding-left: 6px;
+      }
+
+      .log-time {
+        color: #64748b;
+        margin-right: 4px;
+      }
+
+      .log-badge-view {
+        color: #34d399;
+        font-weight: bold;
+      }
+
+      .log-badge-click {
+        color: #f472b6;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Radial Glows -->
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <div class="container">
+      <div class="card">
+        <span class="tag">E-Commerce Live Sandbox</span>
+        <h1>Demo Storefront</h1>
+        <p class="desc">
+          Click the interactive options below to trigger telemetry events. The tracking script registers page views on load and precise coordinates for click overlays.
+        </p>
+
+        <div class="product-preview">
+          <div class="product-title">Quantum Dynamic Headset v2</div>
+          <div class="product-price">$299.00</div>
+        </div>
+
+        <div class="button-grid">
+          <button class="btn-outline">View Product</button>
+          <button class="btn-primary">Add to Cart</button>
+          <button class="btn-secondary">Buy Now</button>
+          <button class="btn-accent">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logger Overlay -->
+    <div id="cf-analytics-logger">
+      <div class="logger-header">
+        <div class="logger-title">
+          <span class="logger-dot"></span> Telemetry Tracker
+        </div>
+        <button class="logger-clear" onclick="clearLogs()">Clear</button>
+      </div>
+      <div class="logger-meta" id="logger-session">Session: Connecting...</div>
+      <div class="logger-body" id="logger-logs"></div>
+    </div>
+
+    <script>
+      // Configure tracker backend endpoint
+      window.CF_ANALYTICS_API = "http://localhost:5000/api";
+
+      // Tracker listener implementation
+      window.onCFAnalyticsEvent = function(eventType, data) {
+        const sessionMeta = document.getElementById("logger-session");
+        sessionMeta.textContent = `Session: ${data.sessionId}`;
+
+        const logsContainer = document.getElementById("logger-logs");
+        const logEntry = document.createElement("div");
+        logEntry.className = "log-entry";
+        
+        const timestamp = new Date().toLocaleTimeString();
+        const timeSpan = `<span class="log-time">[${timestamp}]</span>`;
+        
+        if (eventType === "page_view") {
+          logEntry.innerHTML = `${timeSpan} <span class="log-badge-view">PAGE_VIEW</span> loaded <span style="color:#a5b4fc">${data.pageUrl}</span> (${data.viewportWidth}x${data.viewportHeight})`;
+          logEntry.style.borderColor = "#34d399";
+        } else if (eventType === "click") {
+          logEntry.innerHTML = `${timeSpan} <span class="log-badge-click">CLICK</span> at x:${data.x}, y:${data.y} inside viewport`;
+          logEntry.style.borderColor = "#f472b6";
+        }
+
+        logsContainer.appendChild(logEntry);
+        logsContainer.scrollTop = logsContainer.scrollHeight;
+      };
+
+      function clearLogs() {
+        document.getElementById("logger-logs").innerHTML = "";
+      }
+    </script>
+    <!-- Tracker Script Execution -->
+    <script src="../tracker/tracker.js"></script>
+  </body>
+</html>
